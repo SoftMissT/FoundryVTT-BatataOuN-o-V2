@@ -1,0 +1,1213 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap");
+
+#batata-ou-nao-dialog {
+  --batata-c-base: #47042a;
+  --batata-c-bg: #080008;
+  --batata-c-bg-2: #12000d;
+  --batata-c-panel: rgba(23, 0, 16, 0.96);
+  --batata-c-panel-2: rgba(41, 3, 27, 0.92);
+  --batata-c-border: rgba(248, 235, 77, 0.22);
+  --batata-c-border-hot: rgba(193, 0, 12, 0.42);
+  --batata-c-text: #fff6fb;
+  --batata-c-muted: #d6c0cf;
+  --batata-c-body: #c1000c;
+  --batata-c-mind: #ff93ff;
+  --batata-c-spirit: #0ef5ff;
+  --batata-c-gold: #f8eb4d;
+  --batata-c-lime: #a4fe23;
+  --batata-radius-lg: 18px;
+  --batata-radius-md: 12px;
+  --batata-radius-sm: 8px;
+  --batata-font-display: "Orbitron", system-ui, sans-serif;
+  --batata-font-body: "Rajdhani", system-ui, sans-serif;
+
+  min-width: min(1180px, 94vw);
+  max-width: 1180px;
+  color: var(--batata-c-text);
+  font-family: var(--batata-font-body);
+}
+
+#batata-ou-nao-dialog * {
+  box-sizing: border-box;
+}
+
+#batata-ou-nao-dialog .window-content {
+  background:
+    radial-gradient(circle at 15% 8%, rgba(193, 0, 12, 0.16), transparent 34%),
+    radial-gradient(circle at 88% 26%, rgba(14, 245, 255, 0.09), transparent 28%),
+    linear-gradient(180deg, rgba(8, 0, 8, 0.98), rgba(20, 0, 14, 0.98));
+  padding: 0;
+}
+
+#batata-ou-nao-dialog .standard-form {
+  margin: 0;
+}
+
+#batata-ou-nao-dialog .batata-dialog,
+#batata-ou-nao-dialog .batata-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background:
+    linear-gradient(180deg, rgba(71, 4, 42, 0.25), rgba(8, 0, 8, 0.9)),
+    var(--batata-c-bg);
+  border: 1px solid rgba(255, 147, 255, 0.18);
+  box-shadow:
+    inset 0 0 48px rgba(193, 0, 12, 0.08),
+    0 0 30px rgba(0, 0, 0, 0.42);
+}
+
+#batata-ou-nao-dialog .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#batata-ou-nao-dialog .batata-hud-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid rgba(193, 0, 12, 0.32);
+  border-radius: var(--batata-radius-lg);
+  background:
+    linear-gradient(90deg, rgba(71, 4, 42, 0.96), rgba(12, 0, 10, 0.96)),
+    var(--batata-c-panel);
+}
+
+#batata-ou-nao-dialog .batata-hud-title-wrap {
+  min-width: 0;
+}
+
+#batata-ou-nao-dialog .batata-hud-kicker {
+  color: var(--batata-c-spirit);
+  font-family: var(--batata-font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog h1,
+#batata-ou-nao-dialog h2,
+#batata-ou-nao-dialog h3 {
+  margin: 0;
+  color: var(--batata-c-text);
+}
+
+#batata-ou-nao-dialog #batata-dialog-title {
+  margin-top: 4px;
+  font-family: var(--batata-font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 16px rgba(248, 235, 77, 0.16);
+}
+
+#batata-ou-nao-dialog .batata-hud-subline {
+  margin-top: 4px;
+  color: var(--batata-c-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+#batata-ou-nao-dialog .batata-hud-gpu strong {
+  color: var(--batata-c-gold);
+  font-weight: 800;
+}
+
+#batata-ou-nao-dialog .batata-hud-signal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--batata-font-display);
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-hud-signal-label {
+  color: var(--batata-c-muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+}
+
+#batata-ou-nao-dialog .batata-hud-signal-value {
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+#batata-ou-nao-dialog .batata-hud-signal-value.is-good {
+  color: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog .batata-hud-signal-value.is-warn {
+  color: var(--batata-c-gold);
+}
+
+#batata-ou-nao-dialog .batata-hud-signal-value.is-idle {
+  color: var(--batata-c-spirit);
+}
+
+#batata-ou-nao-dialog .batata-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--batata-c-text);
+  font-family: var(--batata-font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-section-title i {
+  color: var(--batata-c-gold);
+}
+
+#batata-ou-nao-dialog .batata-protocols-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(248, 235, 77, 0.18);
+  border-radius: var(--batata-radius-lg);
+  background:
+    radial-gradient(circle at top left, rgba(248, 235, 77, 0.08), transparent 34%),
+    rgba(10, 0, 8, 0.76);
+}
+
+#batata-ou-nao-dialog .batata-protocols-top {
+  order: 0;
+}
+
+#batata-ou-nao-dialog .batata-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+#batata-ou-nao-dialog .batata-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 147, 255, 0.22);
+  border-radius: var(--batata-radius-lg);
+  background:
+    linear-gradient(180deg, rgba(71, 4, 42, 0.92), rgba(11, 0, 9, 0.96));
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+}
+
+#batata-ou-nao-dialog .batata-card:hover,
+#batata-ou-nao-dialog .batata-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(248, 235, 77, 0.55);
+  box-shadow: 0 0 20px rgba(248, 235, 77, 0.12);
+}
+
+#batata-ou-nao-dialog .batata-card.active,
+#batata-ou-nao-dialog .batata-card[active] {
+  border-color: rgba(164, 254, 35, 0.75);
+  box-shadow:
+    inset 0 0 24px rgba(164, 254, 35, 0.07),
+    0 0 22px rgba(164, 254, 35, 0.13);
+}
+
+#batata-ou-nao-dialog .batata-card-badge {
+  position: absolute;
+  z-index: 5;
+  top: 8px;
+  left: 8px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: #090009;
+  background: var(--batata-c-gold);
+  font-family: var(--batata-font-display);
+  font-size: 0.55rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-card-img {
+  position: relative;
+  height: 126px;
+  min-height: 126px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(248, 235, 77, 0.14), transparent 50%),
+    linear-gradient(180deg, rgba(71, 4, 42, 0.92), rgba(8, 0, 8, 0.98));
+}
+
+#batata-ou-nao-dialog .batata-card-img img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#batata-ou-nao-dialog .batata-card-img-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  color: var(--batata-c-gold);
+  text-align: center;
+  background:
+    radial-gradient(circle at center, rgba(248, 235, 77, 0.18), transparent 54%),
+    linear-gradient(180deg, rgba(71, 4, 42, 0.92), rgba(8, 0, 8, 0.98));
+}
+
+#batata-ou-nao-dialog .batata-card-img-fallback i {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 12px rgba(248, 235, 77, 0.42));
+}
+
+#batata-ou-nao-dialog .batata-card-img-fallback span {
+  font-family: var(--batata-font-display);
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-card-img.is-missing-image img {
+  display: none;
+}
+
+#batata-ou-nao-dialog .batata-card-img.is-missing-image .batata-card-img-fallback {
+  z-index: 3;
+}
+
+#batata-ou-nao-dialog .batata-card-text {
+  padding: 10px 12px 12px;
+}
+
+#batata-ou-nao-dialog .batata-card-text h2 {
+  color: var(--batata-c-gold);
+  font-family: var(--batata-font-display);
+  font-size: 0.96rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-card-text p {
+  margin: 6px 0 0;
+  color: var(--batata-c-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+#batata-ou-nao-dialog .batata-hud-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#batata-ou-nao-dialog .batata-hud-overview {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 0.78fr;
+  gap: 12px;
+}
+
+#batata-ou-nao-dialog .batata-overview-card,
+#batata-ou-nao-dialog .batata-vital-panel,
+#batata-ou-nao-dialog .batata-graphs-section,
+#batata-ou-nao-dialog .batata-diagnosis-card,
+#batata-ou-nao-dialog .hud-box,
+#batata-ou-nao-dialog .batata-tech-notes {
+  border: 1px solid var(--batata-c-border);
+  border-radius: var(--batata-radius-lg);
+  background:
+    radial-gradient(circle at top left, rgba(255, 147, 255, 0.06), transparent 40%),
+    var(--batata-c-panel);
+}
+
+#batata-ou-nao-dialog .batata-overview-card {
+  padding: 14px 16px;
+}
+
+#batata-ou-nao-dialog .batata-overview-label {
+  color: var(--batata-c-muted);
+  font-family: var(--batata-font-display);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-overview-value {
+  margin-top: 8px;
+  color: var(--batata-c-gold);
+  font-family: var(--batata-font-display);
+  font-size: 2.35rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(248, 235, 77, 0.16);
+}
+
+#batata-ou-nao-dialog .batata-overview-value span {
+  font-size: 0.8rem;
+  color: var(--batata-c-muted);
+}
+
+#batata-ou-nao-dialog .batata-overview-tier-value {
+  color: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog .batata-vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#batata-ou-nao-dialog .batata-vital-panel {
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+#batata-ou-nao-dialog .batata-vital-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#batata-ou-nao-dialog .batata-vital-heading h3 {
+  font-family: var(--batata-font-display);
+  font-size: 1.04rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-vital-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+#batata-ou-nao-dialog .batata-vital-body .batata-vital-dot {
+  background: var(--batata-c-body);
+  box-shadow: 0 0 12px rgba(193, 0, 12, 0.5);
+}
+
+#batata-ou-nao-dialog .batata-vital-body h3 {
+  color: var(--batata-c-body);
+}
+
+#batata-ou-nao-dialog .batata-vital-mind .batata-vital-dot {
+  background: var(--batata-c-mind);
+  box-shadow: 0 0 12px rgba(255, 147, 255, 0.5);
+}
+
+#batata-ou-nao-dialog .batata-vital-mind h3 {
+  color: var(--batata-c-mind);
+}
+
+#batata-ou-nao-dialog .batata-vital-spirit .batata-vital-dot {
+  background: var(--batata-c-spirit);
+  box-shadow: 0 0 12px rgba(14, 245, 255, 0.5);
+}
+
+#batata-ou-nao-dialog .batata-vital-spirit h3 {
+  color: var(--batata-c-spirit);
+}
+
+#batata-ou-nao-dialog .batata-vital-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#batata-ou-nao-dialog .batata-vital-big {
+  color: var(--batata-c-text);
+  font-family: var(--batata-font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#batata-ou-nao-dialog .batata-vital-big-compact {
+  font-size: 1.55rem;
+}
+
+#batata-ou-nao-dialog .batata-vital-big-label {
+  color: var(--batata-c-muted);
+  font-family: var(--batata-font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-vital-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+#batata-ou-nao-dialog .batata-vital-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+  border-top: 1px solid rgba(255, 147, 255, 0.12);
+}
+
+#batata-ou-nao-dialog .batata-vital-row dt {
+  color: var(--batata-c-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+#batata-ou-nao-dialog .batata-vital-row dd {
+  margin: 0;
+  color: var(--batata-c-text);
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+#batata-ou-nao-dialog .batata-graphs-section {
+  padding: 12px;
+}
+
+#batata-ou-nao-dialog .batata-graph-disclaimer {
+  margin: 10px 0 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(14, 245, 255, 0.18);
+  border-radius: var(--batata-radius-md);
+  color: var(--batata-c-muted);
+  background: rgba(14, 245, 255, 0.055);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+#batata-ou-nao-dialog .batata-graphs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#batata-ou-nao-dialog .batata-graph-card {
+  margin: 0;
+  min-height: 118px;
+  padding: 10px;
+  border: 1px solid rgba(255, 147, 255, 0.18);
+  border-radius: var(--batata-radius-lg);
+  background: rgba(7, 0, 7, 0.72);
+}
+
+#batata-ou-nao-dialog .batata-graph-title {
+  margin-bottom: 8px;
+  color: var(--batata-c-text);
+  font-family: var(--batata-font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .graph-body .batata-graph-title {
+  color: var(--batata-c-body);
+}
+
+#batata-ou-nao-dialog .graph-mind .batata-graph-title {
+  color: var(--batata-c-mind);
+}
+
+#batata-ou-nao-dialog .graph-spirit .batata-graph-title {
+  color: var(--batata-c-spirit);
+}
+
+#batata-ou-nao-dialog .batata-live-pill,
+#batata-ou-nao-dialog .batata-snapshot-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+
+#batata-ou-nao-dialog .batata-live-pill {
+  color: #080008;
+  background: var(--batata-c-lime);
+  box-shadow: 0 0 14px rgba(164, 254, 35, 0.25);
+}
+
+#batata-ou-nao-dialog .batata-snapshot-pill {
+  color: var(--batata-c-mind);
+  background: rgba(255, 147, 255, 0.12);
+  border: 1px solid rgba(255, 147, 255, 0.26);
+}
+
+#batata-ou-nao-dialog .batata-graph-frame {
+  min-height: 86px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--batata-radius-md);
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+#batata-ou-nao-dialog .graph-live .batata-graph-frame {
+  border-color: rgba(164, 254, 35, 0.28);
+  box-shadow: inset 0 0 18px rgba(164, 254, 35, 0.06);
+}
+
+#batata-ou-nao-dialog .graph-snapshot .batata-graph-frame {
+  opacity: 0.92;
+}
+
+#batata-ou-nao-dialog .batata-sparkline-svg {
+  display: block;
+  width: 100%;
+  height: 86px;
+  min-height: 86px;
+}
+
+#batata-ou-nao-dialog .batata-sparkline-bg {
+  fill: rgba(11, 0, 11, 0.92);
+  stroke: rgba(255, 255, 255, 0.09);
+}
+
+#batata-ou-nao-dialog .batata-sparkline-grid {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+}
+
+#batata-ou-nao-dialog .batata-sparkline-line {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+#batata-ou-nao-dialog .batata-sparkline-label,
+#batata-ou-nao-dialog .batata-sparkline-value,
+#batata-ou-nao-dialog .batata-sparkline-meta,
+#batata-ou-nao-dialog .batata-sparkline-empty {
+  fill: rgba(255, 246, 251, 0.86);
+  font-family: var(--batata-font-display);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+#batata-ou-nao-dialog .batata-sparkline-meta {
+  fill: rgba(214, 192, 207, 0.82);
+}
+
+#batata-ou-nao-dialog .batata-sparkline-empty {
+  fill: rgba(214, 192, 207, 0.72);
+}
+
+#batata-ou-nao-dialog .batata-diagnosis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#batata-ou-nao-dialog .batata-diagnosis-card,
+#batata-ou-nao-dialog .batata-tech-notes {
+  padding: 12px;
+}
+
+#batata-ou-nao-dialog .batata-diagnosis-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--batata-c-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#batata-ou-nao-dialog .batata-diagnosis-list li {
+  margin: 4px 0;
+}
+
+#batata-ou-nao-dialog .batata-warn-list li {
+  color: var(--batata-c-gold);
+}
+
+#batata-ou-nao-dialog .batata-empty-note {
+  margin: 10px 0 0;
+  color: var(--batata-c-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#batata-ou-nao-dialog .batata-good-note {
+  color: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog .batata-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#batata-ou-nao-dialog .batata-action-btn,
+#batata-ou-nao-dialog .batata-apply-btn,
+#batata-ou-nao-dialog .batata-small-btn {
+  min-height: 44px;
+  border: 1px solid rgba(248, 235, 77, 0.32);
+  border-radius: var(--batata-radius-md);
+  color: var(--batata-c-text);
+  background:
+    linear-gradient(180deg, rgba(71, 4, 42, 0.86), rgba(20, 0, 14, 0.94));
+  font-family: var(--batata-font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    filter 140ms ease;
+}
+
+#batata-ou-nao-dialog .batata-action-btn:hover,
+#batata-ou-nao-dialog .batata-apply-btn:hover,
+#batata-ou-nao-dialog .batata-small-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(248, 235, 77, 0.64);
+  filter: brightness(1.1);
+}
+
+#batata-ou-nao-dialog button:disabled,
+#batata-ou-nao-dialog .batata-action-btn:disabled,
+#batata-ou-nao-dialog .batata-apply-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  transform: none;
+  filter: grayscale(0.35);
+}
+
+#batata-ou-nao-dialog .batata-bench-btn {
+  color: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog .batata-journal-btn {
+  color: var(--batata-c-spirit);
+}
+
+#batata-ou-nao-dialog .batata-export-md-btn {
+  color: var(--batata-c-mind);
+}
+
+#batata-ou-nao-dialog .batata-export-json-btn {
+  color: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog .batata-status-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#batata-ou-nao-dialog .batata-status-messages p {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(248, 235, 77, 0.22);
+  border-radius: var(--batata-radius-md);
+  color: var(--batata-c-gold);
+  background: rgba(248, 235, 77, 0.06);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+#batata-ou-nao-dialog .hud-box {
+  padding: 12px;
+}
+
+#batata-ou-nao-dialog .batata-details-summary {
+  cursor: pointer;
+  color: var(--batata-c-gold);
+  font-family: var(--batata-font-display);
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-granular-content {
+  margin-top: 12px;
+}
+
+#batata-ou-nao-dialog .batata-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#batata-ou-nao-dialog .batata-section-header h3 {
+  color: var(--batata-c-text);
+  font-family: var(--batata-font-display);
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-granular-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#batata-ou-nao-dialog .batata-granular-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 147, 255, 0.14);
+  border-radius: var(--batata-radius-md);
+  background: rgba(8, 0, 8, 0.42);
+}
+
+#batata-ou-nao-dialog .batata-granular-label {
+  color: var(--batata-c-text);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+#batata-ou-nao-dialog .batata-granular-unavailable {
+  opacity: 0.5;
+}
+
+#batata-ou-nao-dialog .batata-granular-select {
+  min-width: 140px;
+  border: 1px solid rgba(14, 245, 255, 0.28);
+  border-radius: var(--batata-radius-sm);
+  color: var(--batata-c-text);
+  background: rgba(8, 0, 8, 0.92);
+  font-family: var(--batata-font-body);
+  font-weight: 800;
+}
+
+#batata-ou-nao-dialog .batata-switch {
+  position: relative;
+  display: inline-flex;
+  width: 48px;
+  height: 26px;
+}
+
+#batata-ou-nao-dialog .batata-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+#batata-ou-nao-dialog .batata-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border: 1px solid rgba(255, 147, 255, 0.26);
+  border-radius: 999px;
+  background: rgba(8, 0, 8, 0.88);
+  transition: 140ms ease;
+}
+
+#batata-ou-nao-dialog .batata-slider::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--batata-c-muted);
+  transition: 140ms ease;
+}
+
+#batata-ou-nao-dialog .batata-switch input:checked+.batata-slider {
+  border-color: rgba(164, 254, 35, 0.68);
+  background: rgba(164, 254, 35, 0.16);
+}
+
+#batata-ou-nao-dialog .batata-switch input:checked+.batata-slider::before {
+  transform: translateX(22px);
+  background: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog .batata-impact {
+  min-width: 72px;
+  text-align: right;
+  color: var(--batata-c-muted);
+  font-family: var(--batata-font-display);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-impact-high {
+  color: var(--batata-c-body);
+}
+
+#batata-ou-nao-dialog .batata-impact-medium {
+  color: var(--batata-c-gold);
+}
+
+#batata-ou-nao-dialog .batata-impact-low {
+  color: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog .batata-monitor-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+#batata-ou-nao-dialog .batata-monitor-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#batata-ou-nao-dialog .batata-stat {
+  padding: 10px;
+  border: 1px solid rgba(14, 245, 255, 0.18);
+  border-radius: var(--batata-radius-md);
+  background: rgba(8, 0, 8, 0.46);
+  text-align: center;
+}
+
+#batata-ou-nao-dialog .batata-stat-value {
+  display: block;
+  color: var(--batata-c-lime);
+  font-family: var(--batata-font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+#batata-ou-nao-dialog .batata-stat-label {
+  display: block;
+  color: var(--batata-c-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+#batata-ou-nao-dialog .batata-monitor-graph {
+  min-height: 86px;
+  border-radius: var(--batata-radius-md);
+  overflow: hidden;
+}
+
+#batata-ou-nao-dialog .batata-hud-footer {
+  margin: 0;
+  padding: 0;
+}
+
+#batata-ou-nao-dialog .batata-apply-btn {
+  width: 100%;
+  min-height: 48px;
+  color: var(--batata-c-lime);
+}
+
+#batata-ou-nao-dialog :focus-visible {
+  outline: 2px solid var(--batata-c-spirit);
+  outline-offset: 2px;
+}
+
+@media (max-width: 980px) {
+  #batata-ou-nao-dialog {
+    min-width: min(94vw, 980px);
+  }
+
+  #batata-ou-nao-dialog .batata-hud-overview,
+  #batata-ou-nao-dialog .batata-vitals-grid,
+  #batata-ou-nao-dialog .batata-graphs-grid,
+  #batata-ou-nao-dialog .batata-cards {
+    grid-template-columns: 1fr;
+  }
+
+  #batata-ou-nao-dialog .batata-diagnosis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #batata-ou-nao-dialog .batata-action-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #batata-ou-nao-dialog .batata-monitor-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+
+  #batata-ou-nao-dialog .batata-dialog,
+  #batata-ou-nao-dialog .batata-hud {
+    padding: 10px;
+  }
+
+  #batata-ou-nao-dialog .batata-hud-header {
+    grid-template-columns: 1fr;
+  }
+
+  #batata-ou-nao-dialog .batata-hud-signal {
+    align-items: flex-start;
+  }
+
+  #batata-ou-nao-dialog .batata-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #batata-ou-nao-dialog .batata-overview-value {
+    font-size: 1.9rem;
+  }
+
+  #batata-ou-nao-dialog .batata-vital-big {
+    font-size: 1.7rem;
+  }
+
+  #batata-ou-nao-dialog .batata-card-img {
+    height: 132px;
+    min-height: 132px;
+  }
+}
+
+@media (max-height: 900px) and (min-width: 981px) {
+
+  #batata-ou-nao-dialog .batata-dialog,
+  #batata-ou-nao-dialog .batata-hud {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  #batata-ou-nao-dialog .batata-card-img {
+    height: 96px;
+    min-height: 96px;
+  }
+
+  #batata-ou-nao-dialog .batata-card-text {
+    padding: 8px 10px 10px;
+  }
+
+  #batata-ou-nao-dialog .batata-card-text p {
+    display: none;
+  }
+
+  #batata-ou-nao-dialog .batata-overview-card {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  #batata-ou-nao-dialog .batata-overview-value {
+    font-size: 1.85rem;
+  }
+
+  #batata-ou-nao-dialog .batata-vital-big {
+    font-size: 1.65rem;
+  }
+
+  #batata-ou-nao-dialog .batata-graph-card {
+    min-height: 106px;
+  }
+
+  #batata-ou-nao-dialog .batata-sparkline-svg {
+    height: 76px;
+    min-height: 76px;
+  }
+
+  #batata-ou-nao-dialog .batata-graph-frame {
+    min-height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #batata-ou-nao-dialog *,
+  #batata-ou-nao-dialog *::before,
+  #batata-ou-nao-dialog *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+/* ═══════════════════════════════════════════════════════════════
+   BATATA HUD v1.0.14 — Scroll + live HUD fix
+   ═══════════════════════════════════════════════════════════════ */
+
+#batata-ou-nao-dialog {
+  max-height: calc(100vh - 32px);
+}
+
+#batata-ou-nao-dialog .window-content {
+  max-height: calc(100vh - 72px);
+  overflow: hidden;
+}
+
+#batata-ou-nao-dialog .standard-form {
+  min-height: 0;
+  max-height: calc(100vh - 76px);
+  overflow: hidden;
+}
+
+#batata-ou-nao-dialog .batata-dialog,
+#batata-ou-nao-dialog .batata-hud {
+  min-height: 0;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding-right: 18px;
+}
+
+#batata-ou-nao-dialog .batata-dialog::-webkit-scrollbar,
+#batata-ou-nao-dialog .batata-hud::-webkit-scrollbar {
+  width: 10px;
+}
+
+#batata-ou-nao-dialog .batata-dialog::-webkit-scrollbar-track,
+#batata-ou-nao-dialog .batata-hud::-webkit-scrollbar-track {
+  background: rgba(8, 0, 8, 0.78);
+  border-radius: 999px;
+}
+
+#batata-ou-nao-dialog .batata-dialog::-webkit-scrollbar-thumb,
+#batata-ou-nao-dialog .batata-hud::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff93ff, #0ef5ff);
+  border: 2px solid rgba(8, 0, 8, 0.9);
+  border-radius: 999px;
+}
+
+#batata-ou-nao-dialog .batata-vital-row {
+  grid-template-columns: minmax(96px, 0.48fr) minmax(0, 1fr);
+}
+
+#batata-ou-nao-dialog .batata-vital-row dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#batata-ou-nao-dialog .batata-vital-spirit .batata-vital-row dd {
+  font-size: 0.74rem;
+  line-height: 1.22;
+}
+
+#batata-ou-nao-dialog .graph-live .batata-graph-frame {
+  border-color: rgba(164, 254, 35, 0.3);
+  box-shadow:
+    inset 0 0 18px rgba(164, 254, 35, 0.06),
+    0 0 16px rgba(164, 254, 35, 0.05);
+}
+
+#batata-ou-nao-dialog .batata-snapshot-pill {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BATATA HUD v1.0.18 — visual system + low-cost rendering pass
+   ═══════════════════════════════════════════════════════════════ */
+
+#batata-ou-nao-dialog {
+  color-scheme: dark;
+  container-type: inline-size;
+  isolation: isolate;
+  --batata-c-focus: #ffffff;
+  --batata-c-surface-raised: rgba(41, 3, 27, 0.82);
+  --batata-shadow-panel: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+#batata-ou-nao-dialog .batata-dialog,
+#batata-ou-nao-dialog .batata-hud {
+  contain: layout style;
+  text-wrap: pretty;
+}
+
+#batata-ou-nao-dialog .batata-hud-header,
+#batata-ou-nao-dialog .batata-protocols-section,
+#batata-ou-nao-dialog .batata-overview-card,
+#batata-ou-nao-dialog .batata-vital-panel,
+#batata-ou-nao-dialog .batata-graphs-section,
+#batata-ou-nao-dialog .batata-diagnosis-card,
+#batata-ou-nao-dialog .batata-tech-notes {
+  box-shadow: var(--batata-shadow-panel);
+}
+
+#batata-ou-nao-dialog .batata-card:focus-visible,
+#batata-ou-nao-dialog button:focus-visible,
+#batata-ou-nao-dialog select:focus-visible,
+#batata-ou-nao-dialog input:focus-visible {
+  outline: 3px solid var(--batata-c-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(14, 245, 255, 0.28);
+}
+
+#batata-ou-nao-dialog .batata-card:hover,
+#batata-ou-nao-dialog .batata-card:focus-visible {
+  transform: translateY(-2px);
+}
+
+#batata-ou-nao-dialog .batata-card-img img {
+  content-visibility: auto;
+  contain: paint;
+}
+
+#batata-ou-nao-dialog .batata-graph-card,
+#batata-ou-nao-dialog .batata-diagnosis-card,
+#batata-ou-nao-dialog .batata-tech-notes {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 140px;
+}
+
+@container (max-width: 880px) {
+  #batata-ou-nao-dialog .batata-cards,
+  #batata-ou-nao-dialog .batata-graphs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 560px) {
+  #batata-ou-nao-dialog .batata-cards,
+  #batata-ou-nao-dialog .batata-graphs-grid,
+  #batata-ou-nao-dialog .batata-vitals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #batata-ou-nao-dialog .batata-card-img {
+    height: 112px;
+    min-height: 112px;
+  }
+}

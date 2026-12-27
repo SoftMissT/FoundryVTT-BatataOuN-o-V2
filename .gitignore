@@ -1,15 +1,60 @@
-node_modules/
-dist/
-*.zip
+# Batata Ou Nao — Foundry VTT module
+# Regra: artefatos gerados nao entram no Git.
+# O GitHub Release publica module.zip/module.json como assets.
+
+# Release/build artifacts
+/module.zip
+/*.zip
+/dist/
+/build/
+/coverage/
+
+# Node/tooling
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
 .DS_Store
-*.log
+Thumbs.db
+.idea/
 .vscode/*
 !.vscode/extensions.json
-.prettierrc
-DEVELOPMENT.MD
-/.kilo
-/SDD
-/.playwright-mcp
-/.claude
-/CLAUDE.md  
+!.vscode/settings.json
+
+# Logs / temp
+*.log
+*.tmp
+*.temp
+.cache/
+.temp/
+tmp/
+
+# Foundry local/dev runtime noise
+foundrydata/
+FoundryVTT/
+Data/
+Config/
+Logs/
+
+
+# Ignorar
 AGENTS.md
+/docs
+
+# Do NOT ignore these:
+# module.json
+# README.md
+# LICENSE
+# scripts/
+# styles/
+# templates/
+# languages/
