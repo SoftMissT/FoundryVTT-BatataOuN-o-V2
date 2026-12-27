@@ -1,0 +1,329 @@
+{
+    "CONNGUARD": {
+        "Settings": {
+            "Interval": {
+                "Name": "De quanto em quanto tempo medir a latência (segundos)",
+                "Hint": "Padrão: 20. Menos tempo = mais medições; mais tempo = menos tráfego. Deixe como está se não souber."
+            },
+            "Hide": {
+                "Name": "Ocultar latência na lista de jogadores"
+            },
+            "Micro": {
+                "Name": "Modo compacto (+ / - em vez do número em ms)"
+            },
+            "DiagTooltip": {
+                "Name": "Mostrar jitter e perda estimada na dica (tooltip)",
+                "Hint": "Quando desativado, a dica mostra só o valor em ms."
+            },
+            "AbyssTheme": {
+                "Name": "Tema Abyss Link (manhwa dark)",
+                "Hint": "Ativa visual escuro/neon para badges, banners e painéis do Connection Guard. Aplica para toda a mesa (definido pelo GM)."
+            },
+            "AutoReconnect": {
+                "Name": "Reconexão automática mais agressiva",
+                "Hint": "Reduz o tempo entre tentativas de reconexão e força uma nova tentativa assim que a rede ou a aba voltam a ficar ativas."
+            },
+            "ReconnectMaxDelay": {
+                "Name": "Espera máxima entre tentativas de reconexão (segundos)",
+                "Hint": "Padrão: 15. Deixe como está se não souber."
+            },
+            "HistorySize": {
+                "Name": "Quantas quedas guardar no histórico",
+                "Hint": "Padrão: 30. Quantas quedas recentes o painel do Mestre guarda."
+            },
+            "DegradationThreshold": {
+                "Name": "Latência que dispara aviso (ms)",
+                "Hint": "Padrão: 300. Acima disso por vários ciclos seguidos, o módulo avisa antes da queda."
+            },
+            "DegradationCycles": {
+                "Name": "Avisos seguidos antes de alertar",
+                "Hint": "Padrão: 3. Quantas medições seguidas acima do limite antes do aviso."
+            },
+            "RouteProfiles": {
+                "Name": "Abyss Link rotas extras",
+                "Hint": "Opcional. Cole uma rota por linha ou separada por vírgula. Ex: softmisst.playit.plus:1051, 192.168.0.10:30000, 26.0.0.10:30000. O módulo sempre inclui automaticamente a rota atual."
+            },
+            "RouteScanTimeout": {
+                "Name": "Tempo máximo por teste de rota (ms)",
+                "Hint": "Padrão: 2500. Deixe como está se não souber."
+            },
+            "FailoverTimeout": {
+                "Name": "Espera antes do plano B (Radmin) (segundos)",
+                "Hint": "Padrão: 30. Se a conexão principal cair, quanto esperar antes de mandar os jogadores para o Radmin."
+            }
+        },
+        "Menu": {
+            "GmPanel": {
+                "Name": "Painel de Diagnóstico (GM)",
+                "Label": "Abrir painel",
+                "Hint": "Latência, jitter, perda estimada, histórico de quedas, alertas de degradação e matriz de rotas."
+            },
+            "RouteOracle": {
+                "Name": "Abyss Link Route Oracle",
+                "Label": "Escanear rotas",
+                "Hint": "Compara as rotas configuradas pelo GM e recomenda o melhor caminho para cada jogador."
+            },
+            "ServiceWizard": {
+                "Name": "Assistente de conexão",
+                "Label": "Configurar serviço",
+                "Hint": "Escolha o serviço usado pelo Mestre e configure somente a rota selecionada."
+            },
+            "Advanced": {
+                "Name": "Avançado (rede)",
+                "Label": "Abrir configurações avançadas",
+                "Hint": "Intervalos e tempos técnicos do módulo. Deixe como está se não souber."
+            },
+            "DependenciesNotReady": "Connection Guard ainda não está pronto. Tente novamente após o carregamento da cena."
+        },
+        "Advanced": {
+            "Title": "Configurações avançadas",
+            "Intro": "Estas opções são técnicas e os valores padrão funcionam para a maioria das mesas. Só mude se souber o que está fazendo.",
+            "SectionWorld": "Para toda a mesa",
+            "SectionClient": "Só para você (este computador)",
+            "Save": "Salvar",
+            "Saved": "Configurações salvas ({count} alterada(s)).",
+            "SaveFailed": "Não foi possível salvar. Confira o console e tente de novo.",
+            "GmOnly": "Somente o Mestre pode abrir as configurações avançadas."
+        },
+        "ServiceWizard": {
+            "Title": "Conectar seus amigos",
+            "DetailsTitle": "Só falta o endereço",
+            "Intro": "Preencha o endereço que os jogadores usam para entrar. Os dados ficam salvos para a mesa.",
+            "ChoiceQuestion": "Como seus amigos entram na sua mesa?",
+            "ChoiceHint": "Não sabe qual escolher? Se seus amigos precisam instalar um programa, é o Radmin. Se você manda um link ou endereço, é o playit/ngrok/Cloudflare. Se todos estão na sua casa ou na mesma rede, é a rede local.",
+            "Choice": {
+                "radmin": "Instalam o Radmin VPN e entram no meu grupo",
+                "playit": "Abrem um link tipo xxxx.playit.gg",
+                "ngrok": "Abrem um endereço temporário que eu gero (ngrok)",
+                "cloudflare": "Abrem um endereço fixo da Cloudflare",
+                "local": "Estão na mesma casa ou rede que eu",
+                "direct": "Eu passo o meu endereço de IP para eles",
+                "custom": "Outro caso / ainda não sei"
+            },
+            "NoWebRtc": "Este módulo configura somente a rota do Foundry. Voz no Discord não precisa de STUN/TURN.",
+            "Service": "Serviço usado pelo Mestre",
+            "DisplayName": "Nome que aparece para a mesa",
+            "Host": "IP do Radmin (começa com 26.)",
+            "Port": "Porta do Foundry (normalmente 30000)",
+            "Endpoint": "Endereço que você manda para os amigos",
+            "Continue": "Continuar",
+            "Save": "Salvar e ativar rota",
+            "Invalid": "Confira o serviço, endereço e porta informados.",
+            "Saved": "Serviço ativo: {service}",
+            "RedundancyTitle": "Plano B (Radmin)",
+            "RedundancyHint": "Se a conexão principal cair, os jogadores podem ser levados para este endereço do Radmin. Opcional deixe desligado se você não usa Radmin.",
+            "RedundancyEnable": "Ativar plano B",
+            "RadminHost": "IP do Radmin do plano B",
+            "RadminPort": "Porta do Foundry no Radmin",
+            "InvalidRadmin": "IP ou porta do Radmin inválidos. O fallback não foi ativado.",
+            "ReadinessTitle": "Preparação do Radmin Fallback",
+            "ReadinessWarning": "O failover automático exige que cada cliente tenha acesso de rede ao host Radmin VPN configurado. O Connection Guard não pode configurar o Radmin VPN nem as regras de firewall do sistema operacional automaticamente.",
+            "ReadinessCheck1": "Radmin VPN instalado no host",
+            "ReadinessCheck2": "Host conectado à rede Radmin",
+            "ReadinessCheck3": "Jogadores conectados à mesma rede Radmin",
+            "ReadinessCheck4": "Porta do Foundry liberada no firewall",
+            "ReadinessCheck5": "Rota Radmin testada por pelo menos um cliente",
+            "CopyFirewallCommand": "Copiar comando de firewall do host",
+            "OpenRadminTest": "Abrir teste do Radmin",
+            "MarkVerified": "Marcar como verificado",
+            "CopiedFirewallCommand": "Comando de firewall copiado.",
+            "CopyFailed": "Não foi possível copiar o comando de firewall.",
+            "RadminNotVerified": "Radmin Fallback Não Verificado",
+            "RadminVerified": "Radmin Fallback Verificado",
+            "VerifiedNotif": "Radmin fallback marcado como verificado.",
+            "Requirements": {
+                "radmin": "Todos devem estar no mesmo grupo Radmin e liberar a porta do Foundry no firewall.",
+                "playit": "O agente playit.gg precisa estar ativo no computador do Mestre.",
+                "ngrok": "O agente ngrok precisa estar ativo; no plano gratuito o endereço pode mudar.",
+                "cloudflare": "O cloudflared precisa estar ativo no computador do Mestre.",
+                "local": "Todos precisam estar na mesma rede local do Mestre.",
+                "direct": "A porta precisa estar liberada no roteador e firewall do Mestre.",
+                "custom": "Confirme que o endereço customizado está acessível aos jogadores."
+            },
+            "Note": {
+                "Radmin": "Radmin VPN Free: cada jogador precisa instalar o Radmin e entrar no mesmo grupo do Mestre.",
+                "Custom": "Rota configurada pelo Mestre."
+            }
+        },
+        "Badge": {
+            "NoResponse": "⚠",
+            "NoResponseTitle": "Sem resposta há vários ciclos de medição",
+            "Tooltip": "{average}ms · jitter {jitter}ms · perda estimada {loss}%"
+        },
+        "Banner": {
+            "Disconnected": "Conexão com o servidor perdida ({reason}). Tentando reconectar..."
+        },
+        "Notif": {
+            "Reconnected": "Reconectado ao servidor (ficou {seconds}s fora do ar).",
+            "Degradation": "Degradação de conexão detectada: {rtt}ms há {cycles} ciclos."
+        },
+        "Panel": {
+            "WindowTitle": "Diagnóstico de Conexão",
+            "UsersTitle": "Usuários",
+            "User": "Usuário",
+            "Latency": "Latência",
+            "Jitter": "Jitter",
+            "Loss": "Perda est.",
+            "StatusLabel": "Estado",
+            "StatusOk": "OK",
+            "StatusNoResponse": "Sem resposta",
+            "StatusUnknown": "Sem dados ainda",
+            "GMSuffix": "(GM)",
+            "DropsTitle": "Quedas recentes (você)",
+            "NoDrops": "Nenhuma queda registrada nesta sessão.",
+            "DegradationTitle": "Alertas de degradação",
+            "Cycles": "{count} ciclos",
+            "Close": "Fechar",
+            "JournalTitle": "Journal de Sessão",
+            "JournalEntries": "Entradas registradas: {count}",
+            "ExportJournal": "Exportar Journal",
+            "JournalCreated": "Journal criado: {name}",
+            "JournalEmpty": "Nenhuma entrada para exportar.",
+            "JournalError": "Erro ao criar journal. Verifique o console.",
+            "DetailsSummary": "Ver detalhes técnicos (tabelas e histórico)",
+            "Verdict": {
+                "AllGood": "Tudo certo",
+                "AllGoodHint": "Nenhum problema de conexão detectado agora.",
+                "Attention": "Atenção",
+                "AttentionHint": "A conexão de alguns jogadores está instável.",
+                "Problem": "Problema",
+                "ProblemHint": "Um ou mais jogadores estão sem resposta."
+            },
+            "Action": {
+                "Reload": "Peça para quem está sem resposta recarregar a página (F5).",
+                "TestRoutes": "Abra o Assistente de conexão e escaneie as rotas para comparar."
+            }
+        },
+        "Route": {
+            "WindowTitle": "Abyss Link Route Oracle",
+            "Current": "Rota atual",
+            "NoProfiles": "Nenhuma rota configurada.",
+            "SelectServiceFirst": "Escolha primeiro o serviço usado pelo Mestre no Assistente de conexão.",
+            "NoProfilesHelp": "O GM ainda não escolheu um serviço. Abra Configurar serviço e salve a rota ativa.",
+            "ScanStarted": "Abyss Link iniciou o scanner de rotas.",
+            "ScanActiveStarted": "Testando somente a rota ativa escolhida pelo GM.",
+            "Scanning": "escaneando…",
+            "ReportFor": "Relatório de {user} concluído em {ms}ms.",
+            "Best": "Melhor rota",
+            "Open": "Abrir rota",
+            "NoReachable": "Nenhuma rota alcançável.",
+            "Label": "Rota",
+            "Type": "Tipo",
+            "Median": "Mediana",
+            "Jitter": "Jitter",
+            "Loss": "Perda",
+            "Score": "Score",
+            "Status": {
+                "Stable": "Link Estável",
+                "Drift": "Eco Instável",
+                "Fractured": "Link Fraturado",
+                "Critical": "Queda Iminente",
+                "Sealed": "Portão Selado"
+            },
+            "LimitNote": "Nota: o módulo testa somente a rota escolhida pelo GM. Ele não altera VPN, firewall, DNS ou a rota do sistema operacional.",
+            "MatrixTitle": "Abyss Link matriz de rotas",
+            "MatrixEmpty": "Nenhum jogador executou o Route Oracle nesta sessão.",
+            "NotScanned": "Não escaneado",
+            "Hint": {
+                "MixedContent": "O navegador pode ter bloqueado HTTP a partir de uma página HTTPS.",
+                "Timeout": "Tempo esgotado. A rota pode estar bloqueada, offline ou inacessível deste cliente.",
+                "Unreachable": "Rota inacessível deste cliente."
+            },
+            "StatusLabel": "Estado"
+        },
+        "Service": {
+            "Name": {
+                "radmin": "Radmin VPN Free",
+                "playit": "playit.gg",
+                "ngrok": "ngrok",
+                "cloudflare": "Cloudflare Tunnel",
+                "local": "LAN / rede local",
+                "direct": "IP direto",
+                "custom": "Endpoint customizado"
+            },
+            "ActiveTitle": "Rota ativa da mesa",
+            "ActiveNone": "Nenhuma rota definida como ativa. Escaneie as rotas e defina qual serviço a mesa deve usar.",
+            "SetActive": "Definir como ativa",
+            "ClearActive": "Limpar",
+            "ActiveSet": "Rota ativa definida: {label}",
+            "ActiveCleared": "Rota ativa limpa.",
+            "SelectedNotif": "O Mestre definiu a rota da mesa: {label} clique no chip no canto da tela para conectar.",
+            "ChipConnect": "conectar",
+            "ChipDismiss": "Ocultar até a próxima troca",
+            "ActiveBadge": "ATIVA",
+            "Current": "conectado nesta rota",
+            "DifferentRoute": "rota diferente da sessão atual",
+            "ReloadHint": "Abra o link e recarregue o Foundry para trocar de rota.",
+            "GmOnly": "Somente o Mestre pode definir a rota ativa da mesa.",
+            "RequiresVpn": "requer VPN",
+            "Hint": {
+                "Local": "Rota local: o Foundry precisa estar acessível na mesma rede LAN.",
+                "Radmin": "Radmin VPN: todos precisam do Radmin VPN instalado, conectado e no mesmo grupo. A faixa 26.x.x.x só responde dentro da VPN.",
+                "Cloudflare": "Cloudflare Tunnel: o cloudflared precisa estar rodando no host do Foundry e o hostname configurado.",
+                "Playit": "playit.gg: o túnel precisa estar ativo no host e a porta encaminhada. Verifique no painel do playit.",
+                "Ngrok": "ngrok: o agente precisa estar rodando no host. No plano free a URL muda a cada reinício prefira um domínio estático.",
+                "Direct": "IP direto: o IP público precisa estar acessível e a porta liberada no firewall/roteador.",
+                "Custom": "Rota custom: verifique se o endpoint está no ar e acessível a partir da sua rede."
+            }
+        },
+        "Chip": {
+            "RadminFallback": "Radmin (Fallback)",
+            "FallbackActive": "Fallback ativo",
+            "DifferentRoute": "Rota diferente",
+            "Reconnecting": "Reconectando…",
+            "Switching": "Alternando para Radmin…"
+        },
+        "Gate": {
+            "SceneControlTitle": "Connection Guard",
+            "ToolTitle": "Abrir/fechar conexão da mesa",
+            "GmOnly": "Somente o Mestre pode abrir ou fechar a conexão da mesa.",
+            "ClosedTitle": "Conexão fechada",
+            "ClosedHint": "O Mestre fechou a conexão com esta mesa. Aguarde a abertura para entrar novamente.",
+            "LockedNotif": "Conexão fechada. Jogadores não podem mais entrar.",
+            "UnlockedNotif": "Conexão aberta. Jogadores podem entrar novamente.",
+            "ConfirmLockTitle": "Fechar conexão da mesa?",
+            "ConfirmLockContent": "Os jogadores (não-GM) serão banidos com role NONE e quem estiver conectado será expulso. GM e Assistentes não são afetados. O servidor continua no ar; apenas o login de players passa a ser rejeitado.",
+            "ConfirmLockYes": "Fechar conexão",
+            "ConfirmUnlockTitle": "Abrir conexão da mesa?",
+            "ConfirmUnlockContent": "As permissões salvas serão restauradas e os jogadores poderão entrar novamente.",
+            "ConfirmUnlockYes": "Abrir conexão",
+            "ConfirmNo": "Cancelar",
+            "ToggleFailed": "A operação não terminou. O cadeado mostra o estado real tente de novo."
+        },
+        "Journal": {
+            "Generated": "Gerado",
+            "Session": "Sessão",
+            "Entries": "Entradas",
+            "SectionLifecycle": "Lifecycle",
+            "SectionLatency": "Latência",
+            "SectionConnection": "Eventos de Conexão",
+            "SectionDegradation": "Alertas de Degradação",
+            "SectionStale": "Usuários Sem Resposta",
+            "SectionRoute": "Abyss Link / Route Oracle",
+            "SectionErrors": "Erros",
+            "NoEntries": "*Nenhuma entrada registrada nesta sessão.*",
+            "Hour": "Hora",
+            "User": "Usuário",
+            "Rtt": "RTT (ms)",
+            "Jitter": "Jitter (ms)",
+            "Loss": "Perda (%)",
+            "Event": "Evento",
+            "Details": "Detalhes",
+            "Cycles": "Ciclos",
+            "LastSeen": "Última Amostra",
+            "NoData": "—",
+            "ExportWindowTitle": "Exportador de Journal",
+            "ExportIntro": "Entradas em memória nesta sessão: {count}. Nada é salvo automaticamente; escolha Markdown, JSON ou Journal Entry.",
+            "DownloadMarkdown": "Baixar Markdown",
+            "DownloadJson": "Baixar JSON",
+            "CopyMarkdown": "Copiar Markdown",
+            "SaveJournal": "Salvar/Atualizar Journal Entry",
+            "MarkdownPreview": "Prévia Markdown",
+            "JsonPreview": "Prévia JSON",
+            "Downloaded": "Arquivo exportado.",
+            "CopiedMarkdown": "Markdown copiado.",
+            "CopyFailed": "Não foi possível copiar o Markdown.",
+            "SavedJournal": "Journal Entry salva/atualizada: {name}"
+        }
+    }
+}

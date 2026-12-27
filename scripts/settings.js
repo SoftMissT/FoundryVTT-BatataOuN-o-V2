@@ -1,95 +1,265 @@
-/**
- * Definições e registro de settings do Batata Ou Não.
- * @module settings
- */
-
-import { MODULE_ID } from "./main.js";
-
-/** Chaves de settings internas. */
-export const SETTING_KEYS = {
-  PROMPT_USERS: "promptUsers",
-  HAS_BEEN_PROMPTED: "hasBeenPrompted",
-  POTATO_LEVEL: "potatoLevel",
-  SETTINGS_MAP: "settingsMap",
-  DEBUG_LOGS: "debugLogs",
-  BENCHMARK_RESULT: "benchmarkResult",
-};
-
-/** Definições dos settings para game.settings.register. */
-const DEFINITIONS = {
-  [SETTING_KEYS.PROMPT_USERS]: {
-    name: "BATATAOU_NAO.Settings.PromptUsers.Name",
-    hint: "BATATAOU_NAO.Settings.PromptUsers.Hint",
-    scope: "world",
-    config: true,
-    default: true,
-    type: Boolean,
-  },
-  [SETTING_KEYS.HAS_BEEN_PROMPTED]: {
-    scope: "client",
-    config: false,
-    default: false,
-    type: Boolean,
-  },
-  [SETTING_KEYS.POTATO_LEVEL]: {
-    name: "BATATAOU_NAO.Settings.PotatoLevel.Name",
-    hint: "BATATAOU_NAO.Settings.PotatoLevel.Hint",
-    scope: "client",
-    config: true,
-    default: 1,
-    type: Number,
-    range: { min: 0, max: 2, step: 1 },
-  },
-  [SETTING_KEYS.SETTINGS_MAP]: {
-    scope: "client",
-    config: false,
-    default: {},
-    type: Object,
-  },
-  [SETTING_KEYS.BENCHMARK_RESULT]: {
-    scope: "client",
-    config: false,
-    default: null,
-    type: Object,
-  },
-  [SETTING_KEYS.DEBUG_LOGS]: {
-    name: "BATATAOU_NAO.Settings.DebugLogs.Name",
-    hint: "BATATAOU_NAO.Settings.DebugLogs.Hint",
-    scope: "client",
-    config: true,
-    default: false,
-    type: Boolean,
-  },
-};
-
-/**
- * Registra todos os settings do módulo.
- * Deve ser chamado no hook init.
- */
+import { MODULE_ID, SETTINGS, DEFAULTS } from './constants.js';
+import { GmPanel } from './gm-panel.js';
+import { RouteWizard } from './route-wizard.js';
+import { openServiceWizard } from './service-wizard.js';
+import { openAdvancedSettings } from './advanced-settings.js';
+let _diagnostics = null;
+let _journal = null;
+export function setMenuDependencies(diagnostics, journal) {
+    _diagnostics = diagnostics;
+    _journal = journal;
+}
 export function registerSettings() {
-  for (const [key, definition] of Object.entries(DEFINITIONS)) {
-    game.settings.register(MODULE_ID, key, definition);
-  }
+    const g = game;
+    g.settings.register(MODULE_ID, SETTINGS.LATENCY_INTERVAL, {
+        name: g.i18n.localize('CONNGUARD.Settings.Interval.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.Interval.Hint'),
+        type: Number,
+        range: {
+            min: DEFAULTS.MIN_INTERVAL_SECONDS,
+            max: 90,
+            step: 5,
+        },
+        default: DEFAULTS.LATENCY_INTERVAL_SECONDS,
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.HIDE_LATENCY, {
+        name: g.i18n.localize('CONNGUARD.Settings.Hide.Name'),
+        type: Boolean,
+        default: false,
+        scope: 'client',
+        config: true,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.MICRO_LATENCY, {
+        name: g.i18n.localize('CONNGUARD.Settings.Micro.Name'),
+        type: Boolean,
+        default: false,
+        scope: 'client',
+        config: true,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.SHOW_DIAGNOSTICS_TOOLTIP, {
+        name: g.i18n.localize('CONNGUARD.Settings.DiagTooltip.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.DiagTooltip.Hint'),
+        type: Boolean,
+        default: true,
+        scope: 'client',
+        config: true,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.ABYSS_THEME, {
+        name: g.i18n.localize('CONNGUARD.Settings.AbyssTheme.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.AbyssTheme.Hint'),
+        type: Boolean,
+        default: true,
+        scope: 'world',
+        config: true,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.AUTO_RECONNECT, {
+        name: g.i18n.localize('CONNGUARD.Settings.AutoReconnect.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.AutoReconnect.Hint'),
+        type: Boolean,
+        default: true,
+        scope: 'client',
+        config: true,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.RECONNECT_MAX_DELAY, {
+        name: g.i18n.localize('CONNGUARD.Settings.ReconnectMaxDelay.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.ReconnectMaxDelay.Hint'),
+        type: Number,
+        range: {
+            min: 3,
+            max: 60,
+            step: 1,
+        },
+        default: DEFAULTS.RECONNECT_MAX_DELAY_SECONDS,
+        scope: 'client',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.DIAGNOSTICS_HISTORY_SIZE, {
+        name: g.i18n.localize('CONNGUARD.Settings.HistorySize.Name'),
+        type: Number,
+        range: {
+            min: 10,
+            max: 100,
+            step: 5,
+        },
+        default: DEFAULTS.DIAGNOSTICS_HISTORY_SIZE,
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.DEGRADATION_THRESHOLD, {
+        name: g.i18n.localize('CONNGUARD.Settings.DegradationThreshold.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.DegradationThreshold.Hint'),
+        type: Number,
+        range: {
+            min: 100,
+            max: 1e3,
+            step: 50,
+        },
+        default: DEFAULTS.DEGRADATION_THRESHOLD_MS,
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.DEGRADATION_CYCLES, {
+        name: g.i18n.localize('CONNGUARD.Settings.DegradationCycles.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.DegradationCycles.Hint'),
+        type: Number,
+        range: {
+            min: 2,
+            max: 10,
+            step: 1,
+        },
+        default: DEFAULTS.DEGRADATION_CYCLES,
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.ACTIVE_ROUTE, {
+        type: String,
+        default: '',
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.ROUTE_PROFILES, {
+        type: String,
+        default: '',
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.ROUTE_SCAN_TIMEOUT, {
+        name: g.i18n.localize('CONNGUARD.Settings.RouteScanTimeout.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.RouteScanTimeout.Hint'),
+        type: Number,
+        range: {
+            min: 800,
+            max: 1e4,
+            step: 100,
+        },
+        default: DEFAULTS.ROUTE_SCAN_TIMEOUT_MS,
+        scope: 'world',
+        restricted: true,
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.REDUNDANCY_CONFIG, {
+        type: String,
+        default: '{"enabled":false,"radminUrl":""}',
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.FAILOVER_TIMEOUT, {
+        name: g.i18n.localize('CONNGUARD.Settings.FailoverTimeout.Name'),
+        hint: g.i18n.localize('CONNGUARD.Settings.FailoverTimeout.Hint'),
+        type: Number,
+        range: {
+            min: 10,
+            max: 120,
+            step: 5,
+        },
+        default: DEFAULTS.FAILOVER_TIMEOUT_SECONDS,
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.GATE_LOCKED, {
+        type: Boolean,
+        default: false,
+        scope: 'world',
+        config: false,
+    });
+    g.settings.register(MODULE_ID, SETTINGS.GATE_ROLES_BACKUP, {
+        type: String,
+        default: '',
+        scope: 'world',
+        config: false,
+    });
+    g.settings.registerMenu(MODULE_ID, SETTINGS.GM_PANEL_MENU, {
+        name: g.i18n.localize('CONNGUARD.Menu.GmPanel.Name'),
+        label: g.i18n.localize('CONNGUARD.Menu.GmPanel.Label'),
+        hint: g.i18n.localize('CONNGUARD.Menu.GmPanel.Hint'),
+        icon: 'fa-solid fa-signal',
+        type: GmPanelMenuLauncher,
+        restricted: true,
+    });
+    g.settings.registerMenu(MODULE_ID, SETTINGS.ROUTE_ORACLE_MENU, {
+        name: g.i18n.localize('CONNGUARD.Menu.RouteOracle.Name'),
+        label: g.i18n.localize('CONNGUARD.Menu.RouteOracle.Label'),
+        hint: g.i18n.localize('CONNGUARD.Menu.RouteOracle.Hint'),
+        icon: 'fa-solid fa-route',
+        type: RouteOracleMenuLauncher,
+        restricted: false,
+    });
+    g.settings.registerMenu(MODULE_ID, SETTINGS.SERVICE_WIZARD_MENU, {
+        name: g.i18n.localize('CONNGUARD.Menu.ServiceWizard.Name'),
+        label: g.i18n.localize('CONNGUARD.Menu.ServiceWizard.Label'),
+        hint: g.i18n.localize('CONNGUARD.Menu.ServiceWizard.Hint'),
+        icon: 'fa-solid fa-network-wired',
+        type: ServiceWizardMenuLauncher,
+        restricted: true,
+    });
+    g.settings.registerMenu(MODULE_ID, SETTINGS.ADVANCED_MENU, {
+        name: g.i18n.localize('CONNGUARD.Menu.Advanced.Name'),
+        label: g.i18n.localize('CONNGUARD.Menu.Advanced.Label'),
+        hint: g.i18n.localize('CONNGUARD.Menu.Advanced.Hint'),
+        icon: 'fa-solid fa-sliders',
+        type: AdvancedMenuLauncher,
+        restricted: true,
+    });
 }
-
-/**
- * Lê um setting do módulo.
- * @param {string} key
- * @returns {any}
- */
-export function getSetting(key) {
-  return game.settings.get(MODULE_ID, key);
+class GmPanelMenuLauncher extends foundry.applications.api.ApplicationV2 {
+    static DEFAULT_OPTIONS = {
+        id: 'connection-guard-gm-panel-launcher',
+    };
+    render(_options) {
+        if (!_diagnostics || !_journal) {
+            ui.notifications?.warn(game.i18n.localize('CONNGUARD.Menu.DependenciesNotReady'));
+            return this;
+        }
+        new GmPanel(_diagnostics, _journal).render(true);
+        return this;
+    }
+    _renderHTML() {
+        return '';
+    }
+    _updateHTML() {}
 }
-
-/**
- * Define um setting do módulo.
- * @param {string} key
- * @param {any} value
- * @returns {Promise<any>}
- */
-export function setSetting(key, value) {
-  if (value === undefined) {
-    throw new Error(`BatataOuNao | setSetting: value não pode ser undefined`);
-  }
-  return game.settings.set(MODULE_ID, key, value);
+class RouteOracleMenuLauncher extends foundry.applications.api.ApplicationV2 {
+    static DEFAULT_OPTIONS = {
+        id: 'connection-guard-route-oracle-launcher',
+    };
+    render(_options) {
+        if (!_diagnostics || !_journal) {
+            ui.notifications?.warn(game.i18n.localize('CONNGUARD.Menu.DependenciesNotReady'));
+            return this;
+        }
+        new RouteWizard(_diagnostics, _journal).render(true);
+        return this;
+    }
+    _renderHTML() {
+        return '';
+    }
+    _updateHTML() {}
+}
+class ServiceWizardMenuLauncher extends foundry.applications.api.ApplicationV2 {
+    static DEFAULT_OPTIONS = {
+        id: 'connection-guard-service-wizard-launcher',
+    };
+    render(_options) {
+        openServiceWizard();
+        return this;
+    }
+    _renderHTML() {
+        return '';
+    }
+    _updateHTML() {}
+}
+class AdvancedMenuLauncher extends foundry.applications.api.ApplicationV2 {
+    static DEFAULT_OPTIONS = {
+        id: 'connection-guard-advanced-launcher',
+    };
+    render(_options) {
+        openAdvancedSettings();
+        return this;
+    }
+    _renderHTML() {
+        return '';
+    }
+    _updateHTML() {}
 }
